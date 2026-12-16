@@ -1,50 +1,94 @@
 <!doctype html>
 <html lang="ja">
   <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
+    <meta name="description" content="shibacho のページ。クラウド将棋局面図ジェネレーター SFEN Reader (sfenreader2) を公開しています。">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css">
     <title>shibacho.github.io</title>
+    <style>
+      header.site { padding-block: 1rem; }
+      header.site img { border-radius: 50%; vertical-align: middle; margin-right: .5rem; }
+      .hero { display: grid; gap: 2rem; align-items: center; grid-template-columns: 1fr; }
+      @media (min-width: 768px) { .hero { grid-template-columns: 1.2fr 1fr; } }
+      .hero img.board { width: 100%; max-width: 420px; height: auto; display: block; margin-inline: auto; }
+      .badge { display: inline-block; font-size: .8rem; padding: .1rem .6rem; border-radius: 1rem;
+               background: var(--pico-primary-background); color: var(--pico-primary-inverse); }
+      .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+      .actions a[role=button] { margin: 0; }
+      pre code { white-space: pre-wrap; word-break: break-all; }
+      ul.links { list-style: none; padding: 0; }
+      ul.links li { list-style: none; display: flex; align-items: center; gap: .5rem; }
+      footer { text-align: center; font-size: .85rem; }
+    </style>
   </head>
   <body>
-    <nav class="navbar navbar-dark bg-dark">
-        <a href="#" class="navbar-brand">
-            <img src="/img/avatar.png" width="60" height="60" alt=""> shibacho.github.io
-        </a>
-    </nav>
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-        </ol>
-    </nav>
-    <div class="container">
-        <h1>My Web Pages</h1>
-        <ul class="list-unstyled">
-            <li><a href="https://twitter.com/shibacho2"><img src="/img/twitter-logo.png" width="30" height="30" alt="" >Twitter</a></li>
-            <li><a href="https://shibacho.hatenablog.com/"><img src="/img/hatenablog-logo.svg" width="30" height="30" alt="">blog</a></li>
-            <li><a href="https://github.com/shibacho"><img src="/img/GitHub-Mark-64px.png" width="30" height="30">GitHub</a></li>
-        </ul>
-        <p></p>
-        <h1>My Applications</h1>
+    <header class="site container">
+      <nav>
         <ul>
-            <li><a href="https://sfenreader2.df.r.appspot.com/">クラウド将棋局面図ジェネレータ</a> (<a href="https://81dojo.com/en/">81dojo</a> で使われています)</li>
-            <li>棋譜動画ジェネレータ</li>
+          <li><strong><img src="/img/avatar.png" width="40" height="40" alt="">shibacho.github.io</strong></li>
         </ul>
-    </div>
+        <ul>
+          <li><a href="#sfenreader">SFEN Reader</a></li>
+          <li><a href="#apps">Apps</a></li>
+          <li><a href="#links">Links</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <!-- Optional JavaScript; choose one of the two! -->
+    <main class="container">
+      <!-- 注目: sfenreader2 -->
+      <article id="sfenreader">
+        <div class="hero">
+          <div>
+            <span class="badge">公開中</span>
+            <h1>SFEN Reader<br><small>クラウド将棋局面図ジェネレーター</small></h1>
+            <p>
+              SFEN 文字列を URL に入れるだけで、将棋の局面図を PNG 画像で生成するサービスです。
+              ブログや SNS に <code>&lt;img&gt;</code> タグを貼るだけで局面図を表示できます。
+            </p>
+            <div class="actions">
+              <a role="button" href="https://sfenreader2.appspot.com/">サービスを開く</a>
+              <a role="button" class="secondary" href="https://sfenreader2.appspot.com/ja/create_board.html">局面図を作る</a>
+              <a role="button" class="outline" href="https://github.com/shibacho/sfenreader2">GitHub</a>
+            </div>
+          </div>
+          <figure>
+            <img class="board" alt="SFEN Reader で生成した局面図の例"
+                 src="https://sfenreader2.appspot.com/sfen?sfen=ln1g5%2F1r2S1k2%2Fp2pppn2%2F2ps2p2%2F1p7%2F2P6%2FPPSPPPPLP%2F2G2K1pr%2FLN4G1b%20w%20BGSLPnp%2061&amp;lm=52&amp;sname=%E7%BE%BD%E7%94%9F%E5%96%84%E6%B2%BB&amp;gname=%E5%8A%A0%E8%97%A4%E4%B8%80%E4%BA%8C%E4%B8%89&amp;title=%E7%AC%AC38%E5%9B%9E%20NHK%E6%9D%AF%20%E6%BA%96%E3%80%85%E6%B1%BA%E5%8B%9D">
+            <figcaption>この画像も SFEN Reader がリアルタイムに生成しています</figcaption>
+          </figure>
+        </div>
 
-    <!-- Option 1: Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <h3>使い方</h3>
+        <p>次の形式の URL を画像として読み込みます。</p>
+        <pre><code>https://sfenreader2.appspot.com/sfen?sfen=<i>SFEN文字列</i>&amp;lm=<i>最終手のマス</i>&amp;sname=<i>先手名</i>&amp;gname=<i>後手名</i>&amp;title=<i>タイトル</i></code></pre>
+        <p>例（平手初期局面）:</p>
+        <pre><code>&lt;img src="https://sfenreader2.appspot.com/sfen?sfen=lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL"&gt;</code></pre>
+        <footer>
+          <small>旧 URL <code>sfenreader.appspot.com</code> もそのまま利用できます。</small>
+        </footer>
+      </article>
 
-    <!-- Option 2: Separate Popper and Bootstrap JS -->
-    <!--
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
-    -->
+      <section id="apps">
+        <h2>My Applications</h2>
+        <ul>
+          <li><a href="https://sfenreader2.appspot.com/">クラウド将棋局面図ジェネレーター (SFEN Reader)</a></li>        </ul>
+      </section>
+
+      <section id="links">
+        <h2>Links</h2>
+        <ul class="links">
+          <li><img src="/img/GitHub-Mark-64px.png" width="24" height="24" alt=""><a href="https://github.com/shibacho">GitHub</a></li>
+          <li><img src="/img/hatenablog-logo.svg" width="24" height="24" alt=""><a href="https://shibacho.hatenablog.com/">ブログ（はてなブログ）</a></li>
+          <li><span style="width:24px;text-align:center;font-weight:bold">𝕏</span><a href="https://x.com/shibacho2">X (旧 Twitter)</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="container">
+      <small>&copy; shibacho</small>
+    </footer>
   </body>
 </html>
